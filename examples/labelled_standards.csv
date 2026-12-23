@@ -1,7 +1,7 @@
 Compound_Name,Notation,Expected_Label,CAS,Supplier,Catalog_No,Notes
 Caffeine-d9,suffix-d,D9,72238-85-8,Sigma-Aldrich; CDN Isotopes,725625; CDN-D-5972,"clinical/tox internal standard; label position confirmed from supplier catalog: 1,3,7-tris(trideuteriomethyl); N1,N3,N7 methyl-d9"
 Atropine-d3,suffix-d,D3,,,,
-Testosterone-d3,suffix-d,D3,77546-39-5,PubChem synonym (unconfirmed),,steroid panel
+Testosterone-d3,suffix-d,D3,77546-39-5,Cayman Chemical,32986,"steroid panel; label position confirmed from supplier catalog: 16,16,17-d3"
 Cortisol-d4,suffix-d,D4,,,,steroid panel
 Estradiol-d5,suffix-d,D5,,,,steroid panel
 Progesterone-d9,suffix-d,D9,,,,steroid panel
@@ -27,7 +27,7 @@ Cholesterol-d7,suffix-d,D7,,,,lipidomics
 Phenylalanine-d5,suffix-d,D5,,,,amino acid panel
 Tryptophan-d5,suffix-d,D5,,,,amino acid panel
 Caffeine-D9,suffix-D-caps,D9,,,,capitalisation variant of row 1
-Testosterone-D3,suffix-D-caps,D3,77546-39-5,PubChem synonym (unconfirmed),,capitalisation variant
+Testosterone-D3,suffix-D-caps,D3,77546-39-5,Cayman Chemical,32986,"capitalisation variant; label position confirmed from supplier catalog: 16,16,17-d3"
 d3-atropine,prefix-d,D3,,,,prefix notation
 d5-diazepam,prefix-d,D5,,,,prefix notation
 d4-cortisol,prefix-d,D4,,,,prefix notation
