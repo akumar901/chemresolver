@@ -1,20 +1,20 @@
 Compound_Name,Notation,Expected_Label,CAS,Supplier,Catalog_No,Notes
-Caffeine-d9,suffix-d,D9,72238-85-8,Sigma-Aldrich 725625; CDN-D-5972,,clinical/tox internal standard
+Caffeine-d9,suffix-d,D9,72238-85-8,Sigma-Aldrich; CDN Isotopes,725625; CDN-D-5972,"clinical/tox internal standard; label position confirmed from supplier catalog: 1,3,7-tris(trideuteriomethyl); N1,N3,N7 methyl-d9"
 Atropine-d3,suffix-d,D3,,,,
 Testosterone-d3,suffix-d,D3,77546-39-5,PubChem synonym (unconfirmed),,steroid panel
 Cortisol-d4,suffix-d,D4,,,,steroid panel
 Estradiol-d5,suffix-d,D5,,,,steroid panel
 Progesterone-d9,suffix-d,D9,,,,steroid panel
-Ibuprofen-d3,suffix-d,D3,121662-14-4,PubChem synonym (unconfirmed),,
+Ibuprofen-d3,suffix-d,D3,121662-14-4,Cayman Chemical,18255,label position confirmed from supplier catalog: alpha-methyl-d3
 Naproxen-d3,suffix-d,D3,,,,
 Warfarin-d5,suffix-d,D5,,,,
 Carbamazepine-d10,suffix-d,D10,,,,TDM panel
 Diazepam-d5,suffix-d,D5,,,,tox panel
-Nicotine-d4,suffix-d,D4,350818-69-8,PubChem synonym (unconfirmed),,
+Nicotine-d4,suffix-d,D4,350818-69-8,LGC/CDN Isotopes,CDN-D-5098,"label position confirmed from supplier catalog: pyridine-2,3,4,6-d4"
 Cotinine-d3,suffix-d,D3,,,,
-Morphine-d3,suffix-d,D3,67293-88-3,PubChem synonym (unconfirmed),,tox panel
-Codeine-d3,suffix-d,D3,70420-71-2,PubChem synonym (unconfirmed),,tox panel
-Oxycodone-d6,suffix-d,D6,152477-91-3,PubChem synonym (unconfirmed),,tox panel
+Morphine-d3,suffix-d,D3,67293-88-3,Cayman Chemical,24514,tox panel; label position confirmed from supplier catalog: N-(methyl-d3)
+Codeine-d3,suffix-d,D3,70420-71-2,Cayman Chemical,18052,tox panel; label position confirmed from supplier catalog: N-(methyl-d3)
+Oxycodone-d6,suffix-d,D6,152477-91-3,Cayman Chemical,19249,tox panel; label position confirmed from supplier catalog: N- and O-methyl-d3
 Fentanyl-d5,suffix-d,D5,,,,tox panel
 Cocaine-d3,suffix-d,D3,,,,tox panel
 Benzoylecgonine-d3,suffix-d,D3,,,,tox panel
@@ -35,7 +35,7 @@ d4-cortisol,prefix-d,D4,,,,prefix notation
 (2H3)atropine,paren-2H,D3,,,,nuclide paren notation
 Glucose-13C6,suffix-13C,13C6,,,,
 [13C6]-glucose,bracket-13C,13C6,,,,bracket variant of row above
-Caffeine-13C3,suffix-13C,13C3,78072-66-9,PubChem synonym (unconfirmed),,
+Caffeine-13C3,suffix-13C,13C3,78072-66-9,Cambridge Isotope Laboratories (via LGC),CLM-514,"label position confirmed from supplier catalog: 1,3,7-tri(methyl-13C)"
 Acetaminophen-13C6,suffix-13C,13C6,,,,
 Urea-13C,suffix-13C,13C1,,,,single-atom label
 L-Alanine-13C3,suffix-13C,13C3,,,,
