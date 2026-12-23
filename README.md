@@ -74,8 +74,6 @@ helper that lists `(2H\d+)` and `[2H\d+]` among `prefixes_to_delete` is not call
 by the resolution pipeline. `[2H9]-caffeine` is parsed by OPSIN alone, which
 reports `APPEARS_AMBIGUOUS`; MoleculeResolver 0.5.4 treated that warning as a
 failure and dropped the structure.
-Suffix notation is not in that list, which is consistent with it scoring 25/27
-there.
 
 **Both packages fail on prefix (`d3-atropine`), parenthesised nuclide
 (`(2H3)atropine`) and dual-label (`L-Lysine-13C6,15N2`) notations** - six
@@ -88,13 +86,16 @@ labelled, but disagree on which ones - and OPSIN is on one side of every one:
 | Name | OPSIN | Registry (PubChem/CIR) |
 |---|---|---|
 | Caffeine-d9 | `RYYVLZVUVIJVGH-CNEGHGOSSA-N` | `RYYVLZVUVIJVGH-GQALSZNTSA-N` |
-| Ibuprofen-d3, Morphine-d3, Codeine-d3, Oxycodone-d6, Nicotine-d4, Caffeine-13C3, Testosterone-d3/-D3 | derived placement | registered reagent |
+| Ibuprofen-d3, Morphine-d3, Codeine-d3, Oxycodone-d6, Nicotine-d4, Caffeine-13C3, `Tryptophan-d5` | derived placement | registered reagent |
 
-The remaining one (`Urea-13C`) is a count disagreement: CIR returned the
-unlabelled compound.
+Three are count disagreements, where CIR returned the unlabelled compound
+(`Testosterone-d3`, `Testosterone-D3`, `Urea-13C`). For the remaining three no
+source disagreed: `[2H9]-caffeine` rests on a single source, `Amphetamine-d5`
+has an unassigned stereocentre, and `Cholesterol-d7` rests on OPSIN's own
+`APPEARS_AMBIGUOUS` diagnostic.
 
-Anchoring those seven against CAS registry numbers sharpens the picture
-considerably. Resolving the catalogue CAS for each standard and comparing it
+Seven of those eight carry a CAS registry number (`Tryptophan-d5` does not).
+Anchoring them sharpens the picture considerably. Resolving the catalogue CAS for each standard and comparing it
 with what OPSIN derives from the *name*:
 
 | Name | CAS | Catalogue reagent | OPSIN's derivation |
