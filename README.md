@@ -36,18 +36,18 @@ recording reproducible provenance.**
 ### Measured behaviour on labelled names
 
 A 50-name corpus (46 labelled internal standards, 4 unlabelled controls,
-ten notation families) ships as `examples/labelled_standards.csv`:
+nine notation families) ships as `examples/labelled_standards.csv`:
 
 ```bash
 python examples/compare_mr.py          # writes label_benchmark.csv
 ```
 
-Results (2026-08, `molecule-resolver` 0.5.4, eight of its ten services -
+Results (15 December 2026, `molecule-resolver` 0.5.4, seven of its nine services -
 `cas_registry` and `chemeo` need API tokens):
 
 | Notation | n | MoleculeResolver kept | chemresolver kept |
 |---|---|---|---|
-| `Atropine-d3` (suffix-d) | 27 | 24 | **27** |
+| `Atropine-d3` (suffix-d) | 27 | 25 | **27** |
 | `Caffeine-D9` (capitalised) | 2 | 0 | **2** |
 | `d3-atropine` (prefix) | 3 | 0 | 0 |
 | `[2H9]-caffeine` (bracket) | 1 | 0 | **1** |
@@ -56,30 +56,32 @@ Results (2026-08, `molecule-resolver` 0.5.4, eight of its ten services -
 | `[13C6]-glucose` (bracket-13C) | 1 | 1 | 1 |
 | `Glycine-15N` (suffix-15N) | 4 | 4 | 4 |
 | `L-Lysine-13C6,15N2` (dual) | 2 | 0 | 0 |
-| **total** | **46** | **33 (72%)** | **40 (87%)** |
+| **total** | **46** | **34 (74%)** | **40 (87%)** |
 
 Neither package produced a phantom label on the four unlabelled controls, and
 where both returned a label they always agreed on it.
 
 **The failure *mode* matters more than the rate.** All six chemresolver misses
-are `not_found` with no InChIKey - it resolved nothing and said so. All seven
-MoleculeResolver-only misses returned a **valid structure with a valid
-InChIKey and no label**: `Caffeine-d9`, `Testosterone-d3`, `Tryptophan-d5`,
-`Urea-13C` and `[2H9]-caffeine` all came back as the unlabelled analyte,
-silently. A gap you can see is a different problem from a wrong number you
+are `not_found` with no InChIKey - it resolved nothing and said so. Of the six MoleculeResolver-only misses - `Caffeine-d9`, `Caffeine-D9`,
+`Testosterone-d3`, `Testosterone-D3`, `Urea-13C` and `[2H9]-caffeine` - five
+returned a **valid structure with a valid InChIKey and no label**: three the
+unlabelled analyte and two a different compound, silently. `[2H9]-caffeine`
+returned nothing. A gap you can see is a different problem from a wrong number you
 ship.
 
-The bracket result (`[2H9]-caffeine`) matches MoleculeResolver's source: its
-name normalisation lists `(2H\d+)` and `[2H\d+]` among `prefixes_to_delete`.
-Suffix notation is not in that list, which is consistent with it scoring 24/27
+The bracket result (`[2H9]-caffeine`) is not caused by name normalisation: the
+helper that lists `(2H\d+)` and `[2H\d+]` among `prefixes_to_delete` is not called
+by the resolution pipeline. `[2H9]-caffeine` is parsed by OPSIN alone, which
+reports `APPEARS_AMBIGUOUS`; MoleculeResolver 0.5.4 treated that warning as a
+failure and dropped the structure.
+Suffix notation is not in that list, which is consistent with it scoring 25/27
 there.
 
 **Both packages fail on prefix (`d3-atropine`), parenthesised nuclide
 (`(2H3)atropine`) and dual-label (`L-Lysine-13C6,15N2`) notations** - six
 names neither could resolve. That is a shared gap, not a differentiator.
 
-**Position disagreement is common, and systematic.** 10 of 46 labelled names
-came back `isotope_ambiguous`. Nine of those are *position* disagreements -
+**Position disagreement is common, and systematic.** 14 of 46 labelled names came back `isotope_ambiguous`. Eight of those are *position* disagreements -
 the sources agree the compound is labelled and agree on how many atoms are
 labelled, but disagree on which ones - and OPSIN is on one side of every one:
 
@@ -91,7 +93,7 @@ labelled, but disagree on which ones - and OPSIN is on one side of every one:
 The remaining one (`Urea-13C`) is a count disagreement: CIR returned the
 unlabelled compound.
 
-Anchoring those nine against CAS registry numbers sharpens the picture
+Anchoring those seven against CAS registry numbers sharpens the picture
 considerably. Resolving the catalogue CAS for each standard and comparing it
 with what OPSIN derives from the *name*:
 
@@ -107,7 +109,7 @@ with what OPSIN derives from the *name*:
 
 **Seven of seven.** Every name OPSIN could parse produced a label placement
 differing from the registered reagent - same connectivity, same label count,
-same exact mass, different molecule. The 20% figure above is diluted by names
+same exact mass, different molecule. The 17% figure above is diluted by names
 OPSIN cannot parse at all; among names it *can* parse, disagreement was total.
 
 (Testosterone-d3 and -D3 are excluded: OPSIN returns nothing for them. Their
@@ -136,12 +138,11 @@ anyone sells.
 
 The evidence chain for this compound therefore runs supplier product page ->
 systematic name -> structure -> InChIKey, independent of any name-resolution
-service. The remaining six rows in the table above are anchored to CAS numbers
-taken from PubChem synonym lists; confirming each against a supplier page in
-the same way would put them on the same footing.
+service. The remaining rows were confirmed against supplier product pages in the same
+way; the catalogue numbers and the label position each page states are recorded
+in `examples/labelled_standards.csv`.
 
-Reproduce with `python examples/verify_corpus.py` after filling the `CAS`
-column.
+Reproduce with `python examples/verify_corpus.py`.
 
 This is not a bug in OPSIN. Asked for `Caffeine-d9` it produces a chemically
 valid nonadeuterated caffeine - eight deuteriums on sp3 carbons and one on the
@@ -162,7 +163,7 @@ so. `nameAppearsToBeAmbiguous()` returns true for `Caffeine-d9`, and the CLI
 emits it on stderr by default:
 
 ```
-$ java -jar opsin-cli-2.9.0.jar names.txt
+$ java -jar opsin-cli-2.10.0.jar names.txt
 APPEARS_AMBIGUOUS: Position of hydrogen isotope on caffein
 N1(C([2H])([2H])[2H])C(=O)N(C([2H])([2H])[2H])C=2N=C(N(C([2H])[2H])C2C1=O)[2H]
 ```
